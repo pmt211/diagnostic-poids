@@ -37,11 +37,11 @@ def calculer(sexe, age, taille, poids):
     if sexe == "Homme":
         marge_broca = 0.10
         lorentz = (taille - 100) - (taille - 150) / 4
-        notre = -75.78529 + 0.85456 * taille      # notre formule (modèle M3)
+        notre = -76.32 + 0.858 * taille      # notre formule (modèle M3)
     else:
         marge_broca = 0.15
         lorentz = (taille - 100) - (taille - 150) / 2.5
-        notre = -43.1349 + 0.61159 * taille
+        notre = -43.12 + 0.612 * taille
 
     imc = poids / (taille / 100) ** 2
 
