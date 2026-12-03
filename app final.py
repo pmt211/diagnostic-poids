@@ -140,7 +140,7 @@ with onglet2:
             donnees = pd.read_csv(fichier)
         else:
             donnees = pd.read_excel(fichier)
-                donnees.columns = [c.strip().lower() for c in donnees.columns]
+        donnees.columns = [c.strip().lower() for c in donnees.columns]
 
         # Đổi tên các cột thường gặp về tên chuẩn
         donnees = donnees.rename(columns={
