@@ -140,7 +140,14 @@ with onglet2:
             donnees = pd.read_csv(fichier)
         else:
             donnees = pd.read_excel(fichier)
-        donnees.columns = [c.strip().lower() for c in donnees.columns]
+                donnees.columns = [c.strip().lower() for c in donnees.columns]
+
+        # Đổi tên các cột thường gặp về tên chuẩn
+        donnees = donnees.rename(columns={
+            "genr": "sexe", "genre": "sexe", "sex": "sexe",
+            "poid": "poids", "weight": "poids",
+            "tail": "taille", "height": "taille",
+        })
 
         manquantes = [c for c in ["sexe", "age", "taille", "poids"] if c not in donnees.columns]
         if manquantes:
@@ -148,7 +155,9 @@ with onglet2:
         else:
             resultats = []
             for _, ligne in donnees.iterrows():
-                s = "Femme" if str(ligne["sexe"]).strip().lower().startswith("f") else "Homme"
+                v = str(ligne["sexe"]).strip().lower()
+                # 1 / f / femme = Femme ; 0 / h / m / homme = Homme
+                s = "Femme" if v in ("1", "1.0") or v.startswith("f") else "Homme"
                 lignes = calculer(s, ligne["age"], ligne["taille"], ligne["poids"])
                 resultat = {"sexe": s, "age": ligne["age"], "taille": ligne["taille"], "poids": ligne["poids"]}
                 for l in lignes:
